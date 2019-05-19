@@ -1,3 +1,4 @@
+```delphi
 program ConsoleApp;
 
 {$APPTYPE CONSOLE}
@@ -143,3 +144,4 @@ begin
     Events.Free;
   end;
 end.
+```
