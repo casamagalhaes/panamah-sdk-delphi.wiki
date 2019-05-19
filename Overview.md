@@ -13,7 +13,7 @@ O PanamahSDK é dividido em três partes: `PanamahStream`, `PanamahAdmin` e os m
 
 >**Assinantes** são os clientes que adquirem o software da empresa parceira.
 
->**Empresas** parceiras consomem os serviços do Panamah.
+>**Empresas parceiras** consomem os serviços do Panamah.
 
 
 ## Credenciais e tokens
