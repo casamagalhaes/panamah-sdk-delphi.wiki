@@ -2,10 +2,10 @@
 O PanamahSDK é dividido em três partes: `PanamahStream`, `PanamahAdmin` e os modelos de dados prefixados com Panamah, e. g.: `PanamahLoja` ou `PanamahProduto`. 
 
 
-* PanamahStream: API de manipulação dos dados. Permite o envio ou remoção de dados através dos métodos `Save` e `Delete`, também disponibilizando a leitura de documentos fiscais através dos métodos `ReadNFe` e `ReadNFeDirectory`. A leitura de documentos fiscais os transforma em modelos de dados, permitindo que o software apenas complemente propriedades que não são enviadas para SEFAZ, como por exemplo, o id da seção de um produto. Além disso, o Stream possui hooks que são úteis tanto na validação quanto na adição de informações.
+* `PanamahStream`: API de manipulação dos dados. Permite o envio ou remoção de dados através dos métodos `Save` e `Delete`, também disponibilizando a leitura de documentos fiscais através dos métodos `ReadNFe` e `ReadNFeDirectory`. A leitura de documentos fiscais os transforma em modelos de dados, permitindo que o software apenas complemente propriedades que não são enviadas para SEFAZ, como por exemplo, o id da seção de um produto. Além disso, o Stream possui hooks que são úteis tanto na validação quanto na adição de informações.
 
 
-* PanamahAdmin: API de gerenciamento administrativo. Permite a criação e leitura de assinantes.
+* `PanamahAdmin`: API de gerenciamento administrativo. Permite a criação e leitura de assinantes.
 
 
 * Modelos de dados: Os modelos de dados são utilizados pelas APIs para executar ações no servidor. Eles são a implementação da estrutura dos dados no Panamah, porém são validados localmente antes de serem salvos ou deletados, permitindo agilidade e evitando requisições desnecessárias.
