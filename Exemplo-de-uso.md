@@ -93,7 +93,6 @@ var
   Events: TEvents;
 
 begin
-  ReportMemoryLeaksOnShutdown := True;
   with TPanamahAdmin.GetInstance do
   begin
     //Inicializando API administrativa
