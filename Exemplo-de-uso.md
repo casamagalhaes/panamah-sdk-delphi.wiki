@@ -14,7 +14,7 @@ uses
   function CreateAssinante: IPanamahAssinante;
   begin
     Result := TPanamahAssinante.Create;
-    Result.Id := '03992843467';
+    Result.Id := '18475929000132';
     Result.Fantasia := 'Supermercado Exemplo';
     Result.Nome := 'Supermercado Exemplo Ltda';
     Result.Bairro := 'Rua Poebla';
@@ -87,24 +87,20 @@ begin
   WriteLn('Error caught: ', Error.Message);
 end;
 
-const
-  AUTHORIZATION_TOKEN = '...'; //Manter este token em lugar seguro
-  SECRET = '...'; //Manter este token em lugar seguro
-  ASSINANTE_ID = '03992843467'; //CPF de um assinante
-
 var
   Assinante: IPanamahAssinante;
   Produto: IPanamahProduto;
   Events: TEvents;
+
 begin
   ReportMemoryLeaksOnShutdown := True;
   with TPanamahAdmin.GetInstance do
   begin
     //Inicializando API administrativa
-    Init(AUTHORIZATION_TOKEN);
+    Init(GetEnvironmentVariable('PANAMAH_AUTHORIZATION_TOKEN'));
 
     try
-      Assinante := GetAssinante(ASSINANTE_ID); //Verificando se o assinante existe
+      Assinante := GetAssinante('18475929000132'); //Verificando se o assinante existe
     except
       on E: EPanamahSDKNotFoundException do //Caso não exista
       begin
@@ -113,7 +109,7 @@ begin
       end;
     end;
   end;
-  ReadLn;
+
   Events := TEvents.Create;
   try
     with TPanamahStream.GetInstance do
@@ -124,7 +120,11 @@ begin
       OnError := Events.OnError;
 
       //Inicializando API de Streaming
-      Init(AUTHORIZATION_TOKEN, SECRET, ASSINANTE_ID);
+      Init(
+        GetEnvironmentVariable('PANAMAH_AUTHORIZATION_TOKEN'),
+        GetEnvironmentVariable('PANAMAH_SECRET'),
+        '18475929000132'
+      );
 
       //Enviando e deletando um produto
       Produto := CreateProduto;
