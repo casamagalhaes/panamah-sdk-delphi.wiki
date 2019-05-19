@@ -30,7 +30,7 @@ uses
   begin
     Result := TPanamahProduto.Create;
     Result.Id := '123456';
-    Result.Descricao := 'Produtozao top';
+    Result.Descricao := 'Produto de exemplo';
 
     Result.DataInclusao := Now;
     Result.TipoComposicao := '123';
