@@ -135,6 +135,9 @@ begin
         begin
           WriteLn(E.Message); //Um erro de validação seria tratado aqui
         end;
+        on E: Exception do
+          raise;
+        end;
       end;
 
       Flush; //Sempre chamar antes de finalizar a aplicação
