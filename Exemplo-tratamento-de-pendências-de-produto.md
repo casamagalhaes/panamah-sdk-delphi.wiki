@@ -26,15 +26,15 @@ begin
                     Produto := PendingResources.Models[X] as IPanamahProduto;
                     //Pegar produto na base
                     ProdutoDB := GetProductFromDatabase(PendingResources[X].Id);
-                    Produto.Id := ProdutoDB[I].Id;
-                    Produto.Descricao := ProdutoDB[I].Descricao;
-                    Produto.PesoVariavel := ProdutoDB[I].PesoVariavel;
-                    Produto.SecaoId := ProdutoDB[I].SecaoId;
-                    Produto.Ativo := ProdutoDB[I].Ativo;
+                    Produto.Id := ProdutoDB.Id;
+                    Produto.Descricao := ProdutoDB.Descricao;
+                    Produto.PesoVariavel := ProdutoDB.PesoVariavel;
+                    Produto.SecaoId := ProdutoDB.SecaoId;
+                    Produto.Ativo := ProdutoDB.Ativo;
                     Produto.Eans := TPanamahProdutoEanList.Create;
                     //Caso tenha só um EAN
                     Ean := TPanamahProdutoEan.Create;
-                    Ean.Id := ProdutoDB[I].CodigoEAN;
+                    Ean.Id := ProdutoDB.CodigoEAN;
                     Ean.Tributado := True;
                     Produto.Eans.Add(Ean);
                     Stream.Save(Produto);
